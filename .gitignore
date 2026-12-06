@@ -3,5 +3,18 @@
 .config/raycast
 .config/tmux/plugins
 .config/zed
-.DS_Store/
 node_modules/
+
+# Local AI/agent tool state (machine-specific, not for publishing)
+.claude/
+.gemini/
+.t3/
+
+# opencode local secrets & backups
+.config/opencode/service.json
+.config/opencode/*.bak
+
+# env files — secrets never belong in this repo
+.env
+.env.*
+*.env

@@ -67,7 +67,6 @@ export FZF_CTRL_R_OPTS="
 
 export FZF_TMUX=1
 export FZF_TMUX_OPTS='-p 80%,60%'
-
 # ─────────────────────────────────────────────
 # FZF keybindings (Homebrew)
 # ─────────────────────────────────────────────
@@ -77,7 +76,7 @@ source "$(brew --prefix)/opt/fzf/shell/completion.zsh"
 # ─────────────────────────────────────────────
 # tmux (AFTER fzf is ready)
 # ─────────────────────────────────────────────
-if [[ -z "$TMUX" ]] && [[ "$TERM_PROGRAM" == "ghostty" ]]; then
+if [[ -z "$TMUX" ]] && [[ -n "$TERM_PROGRAM" ]] && [[ "$TERM_PROGRAM" == "ghostty" ]]; then
   ~/.config/tmux/upawa.sh
 fi
 # ─────────────────────────────────────────────
@@ -96,6 +95,11 @@ export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 eval "$(starship init zsh)"
 
 # ─────────────────────────────────────────────
-# tmux status bar (always last)
+# tmux status bar (only if tmux is running)
 # ─────────────────────────────────────────────
-tmux source-file ~/.config/tmux/tmux.conf
+if [[ -n "$TMUX" ]]; then
+  tmux source-file ~/.config/tmux/tmux.conf
+fi
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
