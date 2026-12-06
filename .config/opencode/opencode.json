@@ -1,39 +1,100 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "playwright": {
-      "type": "local",
-      "command": [
-        "npx",
-        "@playwright/mcp@latest"
-      ],
-      "enabled": true
-    },
-    "vibe_kanban": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "vibe-kanban@latest",
-        "--mcp"
-      ],
-      "enabled": true
-    },
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "headers": {
-        "CONTEXT7_API_KEY": "YOUR_API_KEY",
-        "Accept": "application/json, text/event-stream"
+  "agent": {},
+  "provider": {
+    "omlx": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "oMLX",
+      "options": {
+        "baseURL": "http://127.0.0.1:8000/v1"
       },
-      "enabled": true
-    }
-  },
-  "agent": {
-    "king": {
-      "label": "👑 Gemini King Mode",
-      "model": "opencode/glm-4.7-free",
-      "system": "King Mode placeholder. System prompt injected at runtime."
+      "models": {
+        "Qwen4-35B-A3B-oQ4e-mtp": {
+          "name": "Qwen4-35B-A3B-oQ4e-mtp",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 32768
+          }
+        },
+        "Qwen3-Coder-Next-MLX-4bit": {
+          "name": "Qwen3-Coder-Next-MLX-4bit",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "attachment": true,
+          "limit": {
+            "context": 128000,
+            "output": 32768
+          }
+        },
+        "Inkling-2-Mini-oQ4e-mtp": {
+          "name": "Inkling-2-Mini-oQ4e-mtp",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 32768
+          }
+        },
+        "Qwen3.8-27B-4bit": {
+          "name": "Qwen3.8-27B-4bit",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 32768
+          }
+        },
+        "Qwen3.5-9B-MLX-4bit": {
+          "name": "Qwen3.5-9B-MLX-4bit",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "attachment": true,
+          "limit": {
+            "context": 32768,
+            "output": 32768
+          }
+        }
+      }
     }
   }
 }
