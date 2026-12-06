@@ -1,11 +1,14 @@
 # theme = "Catppuccin Frappe"
 theme = "GitHub Dark Default"
 bold-is-bright = true
-background-opacity = 0.9
-background-blur-radius = 16
-background = #0A0A0A
-foreground = #ECE7E8
+
+# Transparent window background so the OpenCode `system` theme can
+# derive its colors from it and stay see-through.
+background = transparent
+background-opacity = 0.92
 background-blur-radius = 20
+
+foreground = #ECE7E8
 mouse-hide-while-typing = true
 window-decoration = false
 window-padding-x = 16

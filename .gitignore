@@ -14,6 +14,9 @@ node_modules/
 .config/opencode/service.json
 .config/opencode/*.bak
 
+# ghostty local backup
+.config/ghostty/*.bak
+
 # env files — secrets never belong in this repo
 .env
 .env.*
