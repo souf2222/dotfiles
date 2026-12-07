@@ -2,13 +2,12 @@
 theme = "GitHub Dark Default"
 bold-is-bright = true
 
-# Transparent window background so the OpenCode `system` theme can
-# derive its colors from it and stay see-through.
-background = transparent
-background-opacity = 0.92
-background-blur-radius = 20
-
+# Background matches the OpenCode `opencode-transparent` theme (#0A0A0A)
+# so the terminal and TUI blend seamlessly.
+background = #0A0A0A
 foreground = #ECE7E8
+
+background-blur-radius = 20
 mouse-hide-while-typing = true
 window-decoration = false
 window-padding-x = 16
