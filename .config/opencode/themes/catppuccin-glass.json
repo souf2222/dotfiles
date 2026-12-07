@@ -8,7 +8,7 @@
       "faint": "$hue.neutral.500",
       "selection": "$hue.interactive.500",
       "action": {
-        "primary": { "base": "$hue.interactive.500", "$hovered": "$hue.interactive.400", "$focused": "$hue.interactive.400", "$pressed": "$hue.interactive.500", "$selected": "$hue.interactive.500", "$disabled": "$hue.neutral.500" },
+        "primary": { "base": "$hue.interactive.500", "$hovered": "$hue.interactive.400", "$focused": "$hue.interactive.400", "$pressed": "$hue.interactive.500", "$selected": "$hue.blue.100", "$disabled": "$hue.neutral.500" },
         "secondary": { "base": "$hue.neutral.300", "$hovered": "$hue.neutral.200" },
         "destructive": { "base": "$hue.red.500", "$hovered": "$hue.red.400", "$disabled": "$hue.neutral.500" }
       },
@@ -25,7 +25,7 @@
       "selection": "$hue.interactive.500",
       "raised": { "base": "#0d0d0d80", "high": "#11111188", "max": "#16161688" },
       "action": {
-        "primary": { "base": "transparent", "$hovered": "#16161688", "$focused": "$hue.interactive.500", "$pressed": "transparent", "$selected": "transparent", "$disabled": "transparent" },
+        "primary": { "base": "transparent", "$hovered": "#16161688", "$focused": "$hue.interactive.500", "$pressed": "transparent", "$selected": "$hue.blue.800", "$disabled": "transparent" },
         "secondary": { "base": "transparent", "$hovered": "#16161688" },
         "destructive": { "base": "transparent", "$hovered": "#16161688" }
       },
@@ -88,7 +88,7 @@
       "neutral": "$hue.gray"
     },
     "@dialog": {
-      "background": { "base": "transparent" }
+      "background": { "base": "#0a0a0a" }
     }
   },
   "light": {
@@ -106,7 +106,7 @@
       "neutral": "$hue.gray"
     },
     "@dialog": {
-      "background": { "base": "transparent" }
+      "background": { "base": "#f0f0f0" }
     }
   }
 }
