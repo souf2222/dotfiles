@@ -7,7 +7,7 @@ description: Soufiane's Obsidian vault (Filmmaking & life vault, French, Johnny-
 
 Vault root: `/Users/soufiane/Library/Mobile Documents/iCloud~md~obsidian/Documents/vault`
 
-French-speaking filmmaker / video producer (upawa / Les productions upawa), also a musician. Note content is written in **French** (often with English technical terms). Write new notes in French unless the source material is English.
+French/english-speaking filmmaker / video producer (upawa / Les productions upawa), also a musician. (often with English technical terms). Write notes in the native language of the source material.
 
 ## Folder map (Johnny-Decimal)
 
