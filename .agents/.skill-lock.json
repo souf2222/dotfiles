@@ -1,0 +1,96 @@
+{
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "cline",
+    "codex",
+    "cursor",
+    "droid",
+    "fx",
+    "gemini-cli",
+    "github-copilot",
+    "kilo",
+    "kimi-code-cli",
+    "opencode",
+    "pi",
+    "warp",
+    "zed"
+  ],
+  "skills": {
+    "agent-browser": {
+      "commit": "1db5fe0ee5fb66edeed895fff9f562276d8329ee",
+      "installedAt": "2026-12-02T16:27:46.496Z",
+      "pluginName": "agent-browser",
+      "skillFolderHash": "d75a393c9a371295c6d6be46c34938e76ef21184",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
+      "updatedAt": "2026-12-02T16:27:46.496Z"
+    },
+    "ds-plan-loop": {
+      "commit": "d4f1ebe72e8314c3a0c6135bb82f623c650f7218",
+      "installedAt": "2026-12-02T16:21:29.923Z",
+      "skillFolderHash": "960ab2144416961bb4374f0bb4462ff29a1b3952",
+      "skillPath": "skills/ds-plan-loop/SKILL.md",
+      "source": "aicodeking/deepseek-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/aicodeking/deepseek-stack.git",
+      "updatedAt": "2026-12-02T16:32:52.131Z"
+    },
+    "ds-verify-loop": {
+      "commit": "d4f1ebe72e8314c3a0c6135bb82f623c650f7218",
+      "installedAt": "2026-12-02T16:28:35.926Z",
+      "skillFolderHash": "e5cec6c49a4f8f9f031e742aa23827b1793a5c68",
+      "skillPath": "skills/ds-verify-loop/SKILL.md",
+      "source": "aicodeking/deepseek-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/aicodeking/deepseek-stack.git",
+      "updatedAt": "2026-12-02T16:28:35.926Z"
+    },
+    "find-skills": {
+      "commit": "e097e34892e30a76539f93a228a84a321321c2f7",
+      "installedAt": "2026-12-02T16:21:35.806Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-12-02T16:21:35.806Z"
+    },
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "installedAt": "2026-12-02T16:24:24.260Z",
+      "pluginName": "hallmark",
+      "skillFolderHash": "ac6d58803694c4b4c31567b6e1e47dd75fce8819",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "Nutlope/hallmark",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Nutlope/hallmark.git",
+      "updatedAt": "2026-12-02T16:24:24.260Z"
+    },
+    "leanrea": {
+      "commit": "09ba4aa0217f82cd880f855a60b877f59f39b22b",
+      "installedAt": "2026-12-02T16:29:07.615Z",
+      "skillFolderHash": "bafabf9e6442d43fe1d0bb2bea4405f142d2ebac",
+      "skillPath": "leanrea/SKILL.md",
+      "source": "aicodeking/leanrea",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/aicodeking/leanrea.git",
+      "updatedAt": "2026-12-02T16:29:07.615Z"
+    },
+    "stageshow": {
+      "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
+      "installedAt": "2026-12-02T16:28:03.877Z",
+      "skillFolderHash": "92857a8f6dbc0c3f5157c11a7afc4e55d488b8d6",
+      "skillPath": "stageshow/SKILL.md",
+      "source": "benjitaylor/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/benjitaylor/skills.git",
+      "updatedAt": "2026-12-02T16:28:03.877Z"
+    }
+  },
+  "version": 3
+}

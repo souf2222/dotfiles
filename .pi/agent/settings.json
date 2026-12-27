@@ -1,0 +1,12 @@
+{
+  "lastChangelogVersion": "1.12.0",
+  "defaultProvider": "omlx",
+  "defaultModel": "Qwen4-35B-A3B-oQ4e-mtp",
+  "radiusIntroShown": true,
+  "packages": [
+    "npm:pi-web-access"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0"
+  }
+}

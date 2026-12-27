@@ -10,9 +10,22 @@ node_modules/
 .gemini/
 .t3/
 
-# opencode local secrets & backups
-.config/opencode/service.json
-.config/opencode/*.bak
+# Pi agent / Pi Roam — moved into dotfiles, but secrets & runtime state stay local
+# (only .pi/agent/settings.json is tracked)
+.pi/agent/auth.json
+.pi/agent/mcp-auth.json
+.pi/agent/mcp.json
+.pi/agent/models.json
+.pi/agent/models-store.json
+.pi/agent/web-search.json
+.pi/agent/*.bak
+.pi/agent/bin/
+.pi/agent/install/
+.pi/agent/sessions/
+.pi/agent/web-search-cache/
+.pi/agent/npm/node_modules/
+.pi/agent/pi-web-access/
+.config/pi/server/default/models.json
 
 # ghostty local backup
 .config/ghostty/*.bak
