@@ -34,3 +34,9 @@ node_modules/
 .env
 .env.*
 *.env
+
+# Pi Roam plugins: benchmark-council round snapshots were git worktrees of the
+# plugin's earlier local history. That history (all 11 branches) is archived in
+# pi-plugins/_history/benchmark-council.bundle; restore with:
+#   git clone pi-plugins/_history/benchmark-council.bundle restored
+pi-plugins/benchmark-council-*/

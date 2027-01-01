@@ -1,0 +1,187 @@
+/* The model curator's looks: the curation sheet's rows, and the curated picker's parts. */
+
+.mc-sheet {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-block-size: 0;
+}
+
+.mc-group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.mc-group-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.mc-group-title {
+	margin: 0;
+	font-size: 0.85em;
+	opacity: 0.65;
+	font-weight: 600;
+}
+
+.mc-all {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.mc-link {
+	background: none;
+	border: 0;
+	padding: 2px 5px;
+	border-radius: 6px;
+	color: inherit;
+	opacity: 0.75;
+	cursor: pointer;
+	font-size: 0.85em;
+	white-space: nowrap;
+}
+
+.mc-link:hover:not(:disabled) {
+	background: color-mix(in srgb, currentColor 12%, transparent);
+	opacity: 1;
+}
+
+.mc-link:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.mc-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.mc-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 4px;
+	border-radius: 6px;
+	min-inline-size: 0;
+}
+
+.mc-name {
+	flex: 0 1 auto;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mc-id {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 0.8em;
+	opacity: 0.5;
+}
+
+.mc-row[data-mc-hidden="true"] .mc-name,
+.mc-row[data-mc-hidden="true"] .mc-id {
+	opacity: 0.45;
+	text-decoration: line-through;
+}
+
+.mc-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: none;
+	border: 0;
+	padding: 3px;
+	border-radius: 6px;
+	color: inherit;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.mc-icon:hover:not(:disabled) {
+	background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.mc-icon:disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+
+.mc-star-on {
+	color: #e0a400;
+}
+
+.mc-star-off {
+	opacity: 0.45;
+}
+
+/* The picker: the parts' layout, Elanor's triggers doing their own look. */
+.mc-picker {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+.mc-model-label {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	min-inline-size: 0;
+}
+
+.mc-model-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	min-inline-size: 0;
+}
+
+.mc-provider {
+	font-size: 0.85em;
+	opacity: 0.6;
+	white-space: nowrap;
+}
+
+.mc-option {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.mc-option .mc-provider {
+	flex: 1 1 auto;
+}
+
+.mc-no-model {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	inline-size: 100%;
+	background: none;
+	border: 0;
+	padding: 6px 8px;
+	color: inherit;
+	cursor: pointer;
+	text-align: start;
+}
+
+.mc-no-model:hover {
+	background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.mc-read {
+	opacity: 0.9;
+}

@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "soufiane.benchmark-council",
+	"version": "0.2.0",
+	"title": "Council",
+	"description": "Adds a council chip in the composer: pick 1 to 8 judges, a model, thinking level and aspect (general, correctness, security, accessibility, performance, design, UX, architecture, elegance, tests or docs) for each, the rounds cap and the pass score on a slider, then arm your message: a council chip that reaches the agent as the council protocol."
+}

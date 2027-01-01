@@ -1,0 +1,872 @@
+/* The subagent spawner: its chip in the composer's controls row, its dropdown panel, and the prompt a sent message shows. */
+
+/*
+ * The chip in the controls row beside Send. Its entry wrapper is display: contents, so the chip span itself is the
+ * row's item: it grows leftward, never wraps the row, and is as tall as the Attach (+) button.
+ */
+/* The chip's spacing is the same on and off: a trailing 20×20 slot (the idle caret, or the × while on) sits
+   beside the trigger in both states, so the trigger the popover anchors to keeps the same geometry and the
+   dropdown does not shift when the switch toggles. */
+.ss-chip {
+	display: inline-flex;
+	flex: 0 1 auto;
+	align-items: center;
+	gap: 6px;
+	min-inline-size: 0;
+	block-size: var(--semantic-dimension-size-medium);
+	padding-inline: 6px 2px;
+	border: var(--semantic-dimension-border-width-default) solid transparent;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: transparent;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-primary);
+	white-space: nowrap;
+}
+
+/* The chip's button: the icon, then the model's name. Its gap and padding are the same on and off (see .ss-chip). */
+.ss-chip-main {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-inline-size: 0;
+	block-size: 100%;
+	padding-inline: 0;
+	border: 0;
+	border-radius: inherit;
+	background: none;
+	color: inherit;
+	font: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* Idle: one wash over the whole chip — trigger and caret slot alike — on hover or while the picker is open,
+   so the caret belongs to the same pill as the icon and name. The text stays muted (secondary) in every off
+   state, so an open or hovered off chip never reads as on. */
+.ss-chip:not([data-enabled="true"]):hover,
+.ss-chip:not([data-enabled="true"])[data-open="true"],
+.ss-chip:not([data-enabled="true"]):has(.ss-chip-main[data-popup-open]) {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.ss-chip-main:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+.ss-chip-icon,
+.ss-chip-caret {
+	flex: none;
+}
+
+.ss-chip-caret {
+	inline-size: 1em;
+	block-size: 1em;
+}
+
+/* On: accent-tinted pill — accent robot, model name in the normal text colour, × to remove. */
+.ss-chip[data-enabled="true"] {
+	border-color: color-mix(in srgb, var(--semantic-color-text-information) 25%, transparent);
+	background: color-mix(in srgb, var(--semantic-color-text-information) 10%, transparent);
+	color: var(--semantic-color-text-primary);
+}
+
+.ss-chip[data-enabled="true"]:hover {
+	background: color-mix(in srgb, var(--semantic-color-text-information) 16%, transparent);
+}
+
+.ss-chip[data-enabled="true"] .ss-chip-icon {
+	color: var(--semantic-color-text-information);
+}
+
+.ss-chip-name {
+	min-inline-size: 0;
+	max-inline-size: 260px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The trailing slot, 20×20 in both states: the × while on, the caret while idle. */
+.ss-chip-x,
+.ss-chip-caret-btn {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 20px;
+	block-size: 20px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.ss-chip-x {
+	color: var(--semantic-color-text-secondary);
+}
+
+/* The caret follows the chip's colour: secondary at rest, primary under the chip's hover/open wash. */
+.ss-chip-caret-btn {
+	color: inherit;
+}
+
+/* Only the × keeps its own square hover; the caret's hover is the chip's wash above. */
+.ss-chip-x:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.ss-chip-x:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+/* The dropdown panel: capped at 85% of the viewport (or the room there is), only the model list scrolls;
+   the options and footer stay pinned below it. Narrowed to phone-like proportions: two-line rows (name, then
+   provider on Favorites rows and chips) fit in 26 rem without truncating names, except the very longest. */
+.ss-panel {
+	inline-size: min(26rem, var(--available-width));
+	max-block-size: min(85vh, var(--available-height));
+	gap: var(--semantic-dimension-space-gap-small);
+	overflow: hidden;
+}
+
+.ss-title {
+	flex: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+}
+
+/* The search: a magnifier at its start, a clear button at its end, one thin accent ring when focused. */
+.ss-searchbox {
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+}
+
+.ss-searchbox .ss-search {
+	inline-size: 100%;
+	padding-inline-start: 30px;
+	padding-inline-end: 30px;
+}
+
+.ss-searchbox .ss-search:focus,
+.ss-searchbox .ss-search:focus-visible {
+	border-color: var(--semantic-color-border-edge);
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+.ss-search-icon {
+	position: absolute;
+	inset-inline-start: 9px;
+	inline-size: 1em;
+	block-size: 1em;
+	color: var(--semantic-color-text-secondary);
+	pointer-events: none;
+}
+
+.ss-clear {
+	position: absolute;
+	inset-inline-end: 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 22px;
+	block-size: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+}
+
+.ss-clear:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.ss-clear:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+.ss-clear svg {
+	inline-size: 1em;
+	block-size: 1em;
+}
+
+/* The model list: the only scrolling part; its bottom edge fades while more rows are below. No top padding, so a
+   pinned provider header sticks flush to the scrollport's top edge (see .ss-provider); the first group carries
+   its own 2px top margin at rest instead. */
+.ss-list {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	min-block-size: 4rem;
+	padding-block: 0 2px;
+	background: var(--semantic-color-background-canvas);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-color: var(--semantic-color-border-primary) transparent;
+	scrollbar-width: thin;
+}
+
+.ss-list[data-more="true"] {
+	-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.25rem), transparent);
+	mask-image: linear-gradient(to bottom, #000 calc(100% - 2.25rem), transparent);
+}
+
+.ss-group {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 2px;
+}
+
+/* The first group's 2px breathing room at rest, in place of the list's former top padding. It scrolls away as
+   the list moves, so a pinned header still reaches the scrollport's top edge flush. */
+.ss-list > .ss-group:first-child {
+	margin-block-start: 2px;
+}
+
+/* Section headers: small, tracked capitals, in the secondary text colour (no opacity fade). Sticky headers cover
+   scrolled rows cleanly: full width, opaque in the sheet's own colour, above the rows, and flush with the
+   scrollport's top edge (the list has no top padding). Nothing paints above a header, so at rest the last row
+   of the group above is never clipped. */
+.ss-provider {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	inline-size: 100%;
+	padding-block: 6px 2px;
+	padding-inline: 0;
+	background-color: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-label);
+	font-size: 0.72em;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+
+.ss-provider-star {
+	color: var(--semantic-color-text-information);
+	font-size: 1.05em;
+	line-height: 1;
+}
+
+.ss-empty,
+.ss-note {
+	padding: 12px 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* One model's row: the row button, and the star beside it (always shown: accent when favorited, muted otherwise).
+   Two-line rows at every width: the name on line 1, the provider (Favorites rows only) and chips on line 2,
+   both lines starting at the panel's left edge; the check overlays the trailing gutter beside the star. */
+.ss-row {
+	position: relative;
+	display: flex;
+	flex: none;
+}
+
+.ss-model {
+	display: flex;
+	flex: 1 1 auto;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 5px;
+	row-gap: 2px;
+	min-inline-size: 0;
+	min-block-size: 52px;
+	padding-block: var(--semantic-dimension-space-control-padding-block-small);
+	padding-inline: 0 60px;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	cursor: pointer;
+}
+
+/* Hover is a light wash; the selected row keeps the stronger fill and its check. */
+.ss-model:hover {
+	background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.ss-model[aria-selected="true"] {
+	background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* The keyboard's row (↑ ↓): an accent ring, as a menu's highlighted item. */
+.ss-model[data-active="true"] {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(var(--semantic-dimension-border-width-default) * -1);
+}
+
+.ss-model:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(var(--semantic-dimension-border-width-default) * -1);
+}
+
+.ss-name {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The packing suffix (oQ4e, A3B, MTP …): dimmer than the name it belongs to. */
+.ss-suffix {
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.92em;
+}
+
+/* "current": an outlined accent chip on line 2, with the other chips. */
+.ss-current {
+	flex: none;
+	padding: 0 5px;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-text-information);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--semantic-color-text-information);
+	font: var(--semantic-typography-ui-label);
+	font-size: 0.66em;
+	letter-spacing: 0.03em;
+	line-height: 1.55;
+	white-space: nowrap;
+}
+
+/* The provider label shows on Favorites rows only — on line 2, before the chips, where the section header can't
+   name it; provider sections omit it (their header names them). */
+.ss-provider-label {
+	display: none;
+}
+
+.ss-row[data-favorite="true"] .ss-provider-label {
+	display: block;
+	flex: 0 1 auto;
+	max-inline-size: none;
+	overflow: visible;
+	text-overflow: clip;
+	white-space: nowrap;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 0.8em;
+	text-align: start;
+}
+
+/* The chips on line 2: natural width after the provider label (Favorites rows only), so the line starts at
+   the panel's left edge like the name above it. */
+.ss-chips {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 4px;
+	inline-size: auto;
+	overflow: hidden;
+}
+
+.ss-tag {
+	padding: 0 4px;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: 4px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 0.8em;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+/* The second line of a row (provider on Favorites rows, then current · tags): a flex line under the name,
+   starting at the panel's left edge like line 1, muted. */
+.ss-meta {
+	display: flex;
+	flex-basis: 100%;
+	align-items: center;
+	gap: 5px;
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.85em;
+}
+
+/* The check overlays the trailing gutter beside the star, vertically centred; the icon renders only on the
+   selected row (spawner.tsx), so no flow space is reserved for it. Phones shift it to the 44 pt star. */
+.ss-check {
+	position: absolute;
+	inset-inline-end: 34px;
+	top: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+	color: var(--semantic-color-icon-primary);
+	transform: translateY(-50%);
+}
+
+.ss-check svg {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+/* The star keeps its small glyph but gets a 32 px hit area at the trailing edge (44 px on phones). */
+.ss-star {
+	position: absolute;
+	inset-inline-end: 2px;
+	top: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 32px;
+	block-size: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.9em;
+	line-height: 1;
+	transform: translateY(-50%);
+	cursor: pointer;
+}
+
+.ss-row[data-favorite="true"] .ss-star {
+	color: var(--semantic-color-text-information);
+}
+
+.ss-star:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.ss-star:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+/* Thinking and Heartbeat: pinned rows, fixed label column, segmented single-selects. */
+.ss-options {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 6px;
+	padding-block-start: var(--semantic-dimension-space-gap-small);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.ss-option {
+	display: grid;
+	grid-template-columns: 5.25rem minmax(0, 1fr);
+	align-items: center;
+	gap: 8px;
+}
+
+.ss-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-label);
+	font-size: 0.72em;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.ss-info {
+	display: inline-flex;
+	inline-size: 1.15em;
+	block-size: 1.15em;
+	color: var(--semantic-color-text-secondary);
+	cursor: help;
+}
+
+.ss-info svg {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+/* One shared segmented control (segmented.tsx): a 36 px track, 4 px of inner padding so an end pill never
+   touches the track edge, segments stretched to fill it and wrapping only when labels run long. */
+.ss-seg {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	min-block-size: 36px;
+	padding: 4px;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-ghost-neutral);
+	align-items: stretch;
+}
+
+.ss-segb {
+	flex: 1 1 auto;
+	padding: 3px 8px;
+	border: 0;
+	border-radius: calc(var(--semantic-dimension-radius-small) - 1px);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-size: 0.8em;
+	text-align: center;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* The selected pill: solid text-primary with canvas text — white on dark — in every state. Only the
+   non-selected segments get the hover wash. */
+.ss-segb:not([aria-pressed="true"]):hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.ss-segb[aria-pressed="true"] {
+	background: var(--semantic-color-text-primary);
+	color: var(--semantic-color-background-canvas);
+}
+
+.ss-segb:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+/* While off, only the row label and the non-selected segments dim — the selected pill keeps its white fill
+   and dark text at full contrast, and the track itself stays put. */
+.ss-options:not([data-enabled="true"]) .ss-label {
+	opacity: 0.55;
+}
+
+.ss-segb[aria-disabled="true"]:not([aria-pressed="true"]) {
+	opacity: 0.55;
+}
+
+.ss-segb[aria-disabled="true"] {
+	cursor: not-allowed;
+}
+
+.ss-segb[aria-disabled="true"]:hover {
+	background: none;
+}
+
+/* The footer: the state explanation full width, then the control row — the "Enable subagents" label left, the
+   switch right — then the star's error if one, and the keyboard's keys below (desktop only). Same order on the
+   phone sheet. */
+.ss-foot {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 8px;
+	padding-block-start: var(--semantic-dimension-space-gap-small);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.ss-hint {
+	flex: none;
+	min-inline-size: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 0.875em;
+}
+
+.ss-switch-row {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	inline-size: 100%;
+	gap: 8px;
+}
+
+.ss-switch-label {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-size: 0.875em;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.ss-switch-label:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 2px;
+}
+
+/* The switch: a standard 36×20 track and 16 px knob; on is the accent tint, off the ghost fill. Space (and
+   click) toggles it. Phones keep the larger 52×30 touch target (see below). */
+.ss-switch {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	inline-size: 36px;
+	block-size: 20px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	cursor: pointer;
+}
+
+.ss-switch-knob {
+	inline-size: 16px;
+	block-size: 16px;
+	margin-inline-start: 2px;
+	border-radius: 999px;
+	background: var(--semantic-color-text-secondary);
+	transition: transform var(--semantic-transition-feedback);
+}
+
+.ss-switch[aria-checked="true"] {
+	background: var(--semantic-color-text-information);
+}
+
+.ss-switch[aria-checked="true"] .ss-switch-knob {
+	background: var(--semantic-color-background-canvas);
+	transform: translateX(16px);
+}
+
+.ss-switch:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 2px;
+}
+
+.ss-error {
+	flex: none;
+	color: var(--semantic-color-text-negative);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.ss-keys {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: end;
+}
+
+/*
+ * The prompt a sent message's spawn mention shows in the chat: not a chip word beside the person's, but the message's
+ * own text — inline across the bubble, so the prompt's lines wrap as text and the person's words follow its "Task: "
+ * on the same line. (The transcript wraps a sent mention in an inline-block capped at 75% otherwise.)
+ */
+[data-mention-drag]:has(> .ss-said) {
+	display: inline;
+	max-inline-size: none;
+	vertical-align: baseline;
+}
+
+.ss-said {
+	white-space: pre-wrap;
+}
+
+/* Tablet / narrow desktop (640–800 px): composer width, 8 pt gap (Positioner's sideOffset), 16 pt inner padding,
+   ≥16 pt clearance from the viewport bottom, and row text aligned with the title's left edge. */
+@media (min-width: 40rem) and (max-width: 50rem) {
+	.ss-panel {
+		inline-size: min(100%, var(--available-width));
+		max-block-size: min(85vh, calc(var(--available-height) - 16px));
+		padding: 16px;
+	}
+}
+
+/* Phones (< 640 px): the picker is a bottom sheet, not a popover — full width, rounded top corners,
+   a grabber, a dimmed backdrop, and 44 pt touch targets throughout. */
+@media (width < 40rem) {
+	.ss-sheet-positioner {
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		position: fixed !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		inset-inline: 0 !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		top: auto !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		left: auto !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		right: auto !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		width: 100% !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		max-width: 100% !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		transform: none !important;
+	}
+
+	.ss-backdrop {
+		position: fixed;
+		inset: 0;
+		background: rgb(0 0 0 / 40%);
+		animation: ss-fade-in 220ms ease-out;
+	}
+
+	.ss-panel {
+		inline-size: 100%;
+		max-inline-size: 100%;
+		max-block-size: min(85dvh, var(--ss-vv-height, 85dvh));
+		padding: 16px;
+		padding-bottom: calc(16px + env(safe-area-inset-bottom));
+		border-radius: 16px 16px 0 0;
+		border-bottom: 0;
+		animation: ss-slide-up 220ms ease-out;
+	}
+
+	@keyframes ss-slide-up {
+		from {
+			transform: translateY(100%);
+		}
+		to {
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes ss-fade-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ss-panel,
+		.ss-backdrop {
+			animation: none;
+		}
+	}
+
+	/* The list is the only scrolling area: no minimum height, so the sheet's capped height constrains it. */
+	.ss-list {
+		flex: 1 1 auto;
+		min-block-size: 0;
+		overflow-y: auto;
+	}
+
+	.ss-grabber {
+		flex: none;
+		inline-size: 36px;
+		block-size: 5px;
+		margin: -8px auto 8px;
+		border-radius: 999px;
+		background: var(--semantic-color-border-primary);
+		touch-action: none;
+	}
+
+	.ss-title-row {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.ss-title-row .ss-title {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+	}
+
+	.ss-close {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		inline-size: 44px;
+		block-size: 44px;
+		margin: -8px -8px 0 0;
+		padding: 0;
+		border: 0;
+		border-radius: var(--semantic-dimension-radius-small);
+		background: none;
+		color: var(--semantic-color-text-secondary);
+		font-size: 18px;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.ss-close:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+		color: var(--semantic-color-text-primary);
+	}
+
+	.ss-close:focus-visible {
+		outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+		outline-offset: 0;
+	}
+
+	.ss-searchbox .ss-search {
+		block-size: 36px;
+		min-block-size: 36px;
+	}
+
+	.ss-clear {
+		inline-size: 36px;
+		block-size: 36px;
+	}
+
+	.ss-model {
+		min-block-size: 44px;
+		padding-inline: 0 48px;
+	}
+
+	/* The star keeps its small glyph but gets a 44×44 pt hit area, always visible on touch. */
+	.ss-star {
+		inset-inline-end: 0;
+		inline-size: 44px;
+		block-size: 44px;
+		opacity: 1;
+	}
+
+	.ss-seg {
+		padding: 4px;
+	}
+
+	/* Same 36 px track as desktop: the shared padding and stretch fill, no taller phone override — only the
+	   text centering. */
+	.ss-segb {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	/* Footer on phones: the copy full width, the label + switch row under it (same order as desktop), both above
+	   the safe area (the panel's padding-bottom carries it). */
+	.ss-foot {
+		gap: 10px;
+	}
+
+	.ss-switch {
+		inline-size: 52px;
+		block-size: 30px;
+	}
+
+	.ss-switch-knob {
+		inline-size: 24px;
+		block-size: 24px;
+		margin-inline-start: 3px;
+	}
+
+	.ss-switch[aria-checked="true"] .ss-switch-knob {
+		transform: translateX(22px);
+	}
+
+	/* Two-line rows are shared (see the base .ss-model / .ss-meta rules): on phones the check only moves
+	   beside the 44 pt star. */
+	.ss-check {
+		inset-inline-end: 44px;
+	}
+}

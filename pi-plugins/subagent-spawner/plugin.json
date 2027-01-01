@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "soufiane.subagent-spawner",
+	"version": "0.15.1",
+	"title": "Team",
+	"description": "Adds a team dropdown in the composer that wraps your prompt to hand each message to your team — a subagent on the model you pick — with a heartbeat so the coordinator checks on it."
+}

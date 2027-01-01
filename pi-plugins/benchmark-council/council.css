@@ -1,0 +1,1190 @@
+/* The council: its chip in the composer's controls row, its panel, and the nested judge model list.
+ * Restyled after the subagent spawner's picker (spawner.css): same panel width, title, uppercase labels, segmented
+ * controls, dividers, footer and keys line, and the same model-list rows. */
+
+/*
+ * The chip in the controls row beside Send. Its entry wrapper is display: contents, so the chip span itself is the
+ * row's item: it grows leftward, never wraps the row, and is as tall as the Attach (+) button.
+ */
+.bc-chip {
+	display: inline-flex;
+	flex: 0 1 auto;
+	align-items: center;
+	min-inline-size: 0;
+	block-size: var(--semantic-dimension-size-medium);
+	border: var(--semantic-dimension-border-width-default) solid transparent;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: transparent;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-primary);
+	white-space: nowrap;
+}
+
+/* The chip's button: the icon, then the caret while idle or the judge count while armed. */
+.bc-chip-main {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	min-inline-size: 0;
+	block-size: 100%;
+	padding-inline: 4px;
+	border: 0;
+	border-radius: inherit;
+	background: none;
+	color: inherit;
+	font: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.bc-chip:not([data-armed="true"]):hover .bc-chip-main,
+.bc-chip:not([data-armed="true"]) .bc-chip-main[data-popup-open] {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.bc-chip-main:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+.bc-chip-icon,
+.bc-chip-caret {
+	flex: none;
+}
+
+.bc-chip-caret {
+	inline-size: 1em;
+	block-size: 1em;
+}
+
+/* Armed: accent-tinted pill — accent icon, judge count in the normal text colour, × to disarm. */
+.bc-chip[data-armed="true"] {
+	gap: 6px;
+	padding-inline: 6px 2px;
+	border-color: color-mix(in srgb, var(--semantic-color-text-information) 25%, transparent);
+	background: color-mix(in srgb, var(--semantic-color-text-information) 10%, transparent);
+	color: var(--semantic-color-text-primary);
+}
+
+.bc-chip[data-armed="true"]:hover {
+	background: color-mix(in srgb, var(--semantic-color-text-information) 16%, transparent);
+}
+
+.bc-chip[data-armed="true"] .bc-chip-main {
+	gap: 6px;
+	padding-inline: 0;
+}
+
+.bc-chip[data-armed="true"] .bc-chip-icon {
+	color: var(--semantic-color-text-information);
+}
+
+.bc-chip-name {
+	min-inline-size: 0;
+	max-inline-size: 260px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bc-chip-x {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 20px;
+	block-size: 20px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.bc-chip-x:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.bc-chip-x:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+/* The panel: capped at 85% of the viewport (or the room there is), only the judge list scrolls. 85vh leaves room
+   for three judge blocks (model row + aspect select) plus the run settings; more judges scroll in the list. */
+.bc-panel {
+	inline-size: min(29rem, var(--available-width));
+	max-block-size: min(85vh, var(--available-height));
+	gap: var(--semantic-dimension-space-gap-small);
+	overflow: hidden;
+}
+
+.bc-title-row {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+}
+
+.bc-close {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 44px;
+	block-size: 44px;
+	margin: -8px -8px 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.bc-close:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.bc-close:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+.bc-title,
+.bc-model-title {
+	flex: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+}
+
+.bc-title-row .bc-title {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+}
+
+.bc-note,
+.bc-empty {
+	padding: 12px 8px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* Section 1: the judges control, the judge rows, and the hint under them. */
+.bc-judges-section {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 6px;
+	min-block-size: 0;
+}
+
+/* The judge rows: one picker row plus its aspect select per judge; the list scrolls inside its max height instead
+   of growing the panel (eight judges need well over the panel's cap, so the list scrolls on desktop and phone). */
+.bc-judges {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 6px;
+	min-block-size: 0;
+	max-block-size: 22rem;
+	padding-block: 2px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-color: var(--semantic-color-border-primary) transparent;
+	scrollbar-width: thin;
+}
+
+/* One judge: the model row, then its aspect select under it in the main panel (never in the model popover). */
+.bc-judge-block {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 4px;
+	min-inline-size: 0;
+}
+
+.bc-aspect-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-inline-start: calc(var(--semantic-dimension-size-icon) + 5px);
+}
+
+.bc-aspect-label {
+	flex: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 0.85em;
+}
+
+.bc-aspect-select {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	block-size: 30px;
+	padding-inline: 6px;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-size: 0.85em;
+	cursor: pointer;
+}
+
+.bc-aspect-select:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+/* The aspect tag on a judge row's second line: like .bc-tag, but accent-tinted so the aspect reads at a glance. */
+.bc-aspect-tag {
+	flex: none;
+	padding: 0 5px;
+	border: var(--semantic-dimension-border-width-default) solid
+		color-mix(in srgb, var(--semantic-color-text-information) 45%, transparent);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--semantic-color-text-information) 10%, transparent);
+	color: var(--semantic-color-text-information);
+	font: var(--semantic-typography-ui-label);
+	font-size: 0.66em;
+	letter-spacing: 0.03em;
+	line-height: 1.55;
+	white-space: nowrap;
+}
+
+/* One judge's row, as a picker row at every width: a number badge and the short model name on line 1, the provider
+   and chips on line 2, chevron at the trailing edge (absolute, like the picker's star). */
+.bc-judge-button {
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 5px;
+	row-gap: 2px;
+	inline-size: 100%;
+	min-inline-size: 0;
+	padding-block: var(--semantic-dimension-space-control-padding-block-small);
+	padding-inline: 6px 24px;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	cursor: pointer;
+}
+
+.bc-judge-button:hover {
+	background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.bc-judge-button[data-popup-open] {
+	background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.bc-judge-button[data-invalid="true"],
+.bc-judge-button[data-duplicate="true"] {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-negative);
+	outline-offset: calc(var(--semantic-dimension-border-width-default) * -1);
+}
+
+.bc-judge-button:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(var(--semantic-dimension-border-width-default) * -1);
+}
+
+.bc-judge-badge {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.bc-judge-name {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+}
+
+.bc-judge-placeholder {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	color: var(--semantic-color-text-secondary);
+}
+
+/* Line 2 of a judge row: provider first, then the chips ([current], context, free), indented to the name. */
+.bc-judge-meta {
+	display: flex;
+	flex-basis: 100%;
+	align-items: center;
+	gap: 5px;
+	padding-inline-start: calc(var(--semantic-dimension-size-icon) + 5px);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 0.85em;
+}
+
+.bc-judge-provider {
+	flex: none;
+}
+
+.bc-judge-chips {
+	display: inline-flex;
+	flex: none;
+	gap: 4px;
+}
+
+.bc-judge-caret {
+	position: absolute;
+	inset-inline-end: 2px;
+	top: 50%;
+	inline-size: 1em;
+	block-size: 1em;
+	color: var(--semantic-color-text-secondary);
+	transform: translateY(-50%);
+}
+
+/* Section 2: run settings. JUDGES and ROUNDS use the shared Segmented control (segmented.tsx, .ss-option); the
+   PASS SCORE row keeps the same 5.25 rem label column (below), so all three stretch to the right edge; the
+   benchmark command breaks the grid below (see .bc-option-command). */
+.bc-options {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 6px;
+	padding-block-start: var(--semantic-dimension-space-gap-small);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.bc-option {
+	display: grid;
+	grid-template-columns: 5.25rem minmax(0, 1fr);
+	align-items: center;
+	gap: 8px;
+}
+
+/* The benchmark command breaks the label/control grid: its label on its own line, the input full width below. */
+.bc-option-command {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 4px;
+	min-inline-size: 0;
+}
+
+/* Section labels: small, tracked capitals, in the secondary text colour (no opacity fade). */
+.bc-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-label);
+	font-size: 0.72em;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* The shared segmented control (segmented.tsx, copied from the subagent spawner — keep the two in sync):
+   a fixed label column beside a 36 px track, 4 px of inner padding so an end pill never touches the track edge,
+   segments stretched to fill it and wrapping only when labels run long. The council always passes
+   enabled: true, so the aria-disabled rules below never fire here — the selected pill is white with dark text
+   in every state, and only non-selected segments get the hover wash. */
+.ss-option {
+	display: grid;
+	grid-template-columns: 5.25rem minmax(0, 1fr);
+	align-items: center;
+	gap: 8px;
+}
+
+.ss-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-label);
+	font-size: 0.72em;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.ss-info {
+	display: inline-flex;
+	inline-size: 1.15em;
+	block-size: 1.15em;
+	color: var(--semantic-color-text-secondary);
+	cursor: help;
+}
+
+.ss-info svg {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.ss-seg {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	min-block-size: 36px;
+	padding: 4px;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-ghost-neutral);
+	align-items: stretch;
+}
+
+.ss-segb {
+	flex: 1 1 auto;
+	padding: 3px 8px;
+	border: 0;
+	border-radius: calc(var(--semantic-dimension-radius-small) - 1px);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-size: 0.8em;
+	text-align: center;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* The selected pill: solid text-primary with canvas text — white on dark — in every state. Only the
+   non-selected segments get the hover wash. */
+.ss-segb:not([aria-pressed="true"]):hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.ss-segb[aria-pressed="true"] {
+	background: var(--semantic-color-text-primary);
+	color: var(--semantic-color-background-canvas);
+}
+
+.ss-segb:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+/* While off, only the row label and the non-selected segments dim — the selected pill keeps its white fill
+   and dark text at full contrast, and the track itself stays put. */
+.ss-options:not([data-enabled="true"]) .ss-label {
+	opacity: 0.55;
+}
+
+.ss-segb[aria-disabled="true"]:not([aria-pressed="true"]) {
+	opacity: 0.55;
+}
+
+.ss-segb[aria-disabled="true"] {
+	cursor: not-allowed;
+}
+
+.ss-segb[aria-disabled="true"]:hover {
+	background: none;
+}
+
+/* JUDGES and ROUNDS stay on one row (council only): the shared track wraps by default, these two never do,
+   and their segments share the row equally. Thinking levels have long words ("Extra high") and keep wrapping. */
+.bc-no-wrap .ss-seg {
+	flex-wrap: nowrap;
+}
+
+.bc-no-wrap .ss-segb {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+/* The pass score: a range input with the semantic slider tokens, and its value at the end. */
+.bc-slider {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-inline-size: 0;
+}
+
+.bc-range {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	block-size: 20px;
+	margin: 0;
+	background: transparent;
+	appearance: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+}
+
+.bc-range::-webkit-slider-runnable-track {
+	block-size: 4px;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: linear-gradient(
+		to right,
+		var(--semantic-color-background-slider-progress) 0 var(--bc-range-progress),
+		var(--semantic-color-background-slider-track) var(--bc-range-progress) 100%
+	);
+}
+
+.bc-range::-webkit-slider-thumb {
+	appearance: none;
+	-webkit-appearance: none;
+	inline-size: 14px;
+	block-size: 14px;
+	margin-block-start: -5px;
+	border: 2px solid var(--semantic-color-background-canvas);
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-slider-progress);
+}
+
+.bc-range:hover::-webkit-slider-runnable-track {
+	background: linear-gradient(
+		to right,
+		var(--semantic-color-background-slider-progress-hover) 0 var(--bc-range-progress),
+		var(--semantic-color-background-slider-track-hover) var(--bc-range-progress) 100%
+	);
+}
+
+.bc-range:hover::-webkit-slider-thumb {
+	background: var(--semantic-color-background-slider-progress-hover);
+}
+
+.bc-range:active::-webkit-slider-thumb {
+	background: var(--semantic-color-background-slider-progress-active);
+}
+
+.bc-range:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.bc-range::-moz-range-track {
+	block-size: 4px;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-slider-track);
+}
+
+.bc-range::-moz-range-progress {
+	block-size: 4px;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-slider-progress);
+}
+
+.bc-range::-moz-range-thumb {
+	inline-size: 14px;
+	block-size: 14px;
+	border: 2px solid var(--semantic-color-background-canvas);
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-slider-progress);
+}
+
+.bc-score {
+	flex: none;
+	min-inline-size: 4rem;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+	white-space: nowrap;
+}
+
+/* The optional benchmark command. */
+.bc-command-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-inline-size: 0;
+}
+
+.bc-command {
+	inline-size: 100%;
+}
+
+/* The placeholder reads as a suggestion in the secondary colour, never as an entered value. */
+.bc-command::placeholder {
+	color: var(--semantic-color-text-secondary);
+	opacity: 1;
+}
+
+.bc-command:focus,
+.bc-command:focus-visible {
+	border-color: var(--semantic-color-border-edge);
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+/* A command councilPrompt rejects (it carries the Goal marker): the same negative outline as an invalid judge row. */
+.bc-command[data-invalid="true"] {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-negative);
+	outline-offset: calc(var(--semantic-dimension-border-width-default) * -1);
+}
+
+.bc-hint {
+	min-inline-size: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.bc-command-wrap .bc-hint {
+	font-size: 0.85em;
+}
+
+.bc-keys {
+	flex: none;
+	padding-block-start: var(--semantic-dimension-space-gap-small);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: end;
+}
+
+/* The footer: the state copy on the left, the label + switch toggle on the right, then the keys line below (see above). */
+.bc-foot {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 12px;
+	padding-block-start: var(--semantic-dimension-space-gap-small);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+.bc-foot-copy {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.bc-foot-copy[data-error="true"] {
+	color: var(--semantic-color-text-negative);
+}
+
+/* The arm toggle: a clickable text label and a switch, mirroring .ss-switch-row / .ss-switch in spawner.css. */
+.bc-switch-row {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 8px;
+}
+
+.bc-switch-label {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.bc-switch-label:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 2px;
+}
+
+/* The switch: a track and knob; on is the accent tint, off the ghost fill. Space (and click) toggles it. */
+.bc-switch {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	inline-size: 44px;
+	block-size: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	cursor: pointer;
+}
+
+.bc-switch-knob {
+	inline-size: 18px;
+	block-size: 18px;
+	margin-inline-start: 3px;
+	border-radius: 999px;
+	background: var(--semantic-color-text-secondary);
+	transition: transform var(--semantic-transition-feedback);
+}
+
+.bc-switch[aria-checked="true"] {
+	background: var(--semantic-color-text-information);
+}
+
+.bc-switch[aria-checked="true"] .bc-switch-knob {
+	background: var(--semantic-color-background-canvas);
+	transform: translateX(20px);
+}
+
+.bc-switch:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 2px;
+}
+
+.bc-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgb(0 0 0 / 40%);
+}
+
+.bc-error {
+	flex: none;
+	color: var(--semantic-color-text-negative);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* The nested model list: same width and cap as the main panel, only the list scrolls. */
+.bc-model-panel {
+	inline-size: min(29rem, var(--available-width));
+	max-block-size: min(70vh, var(--available-height));
+	gap: var(--semantic-dimension-space-gap-small);
+	overflow: hidden;
+}
+
+/* The search: a magnifier at its start, a clear button at its end, one thin accent ring when focused.
+   Mirrors .ss-searchbox in spawner.css — keep in sync. */
+.bc-searchbox {
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+}
+
+.bc-searchbox .bc-search {
+	inline-size: 100%;
+	padding-inline-start: 30px;
+	padding-inline-end: 30px;
+}
+
+.bc-searchbox .bc-search:focus,
+.bc-searchbox .bc-search:focus-visible {
+	border-color: var(--semantic-color-border-edge);
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+.bc-search-icon {
+	position: absolute;
+	inset-inline-start: 9px;
+	inline-size: 1em;
+	block-size: 1em;
+	color: var(--semantic-color-text-secondary);
+	pointer-events: none;
+}
+
+.bc-clear {
+	position: absolute;
+	inset-inline-end: 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 22px;
+	block-size: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+}
+
+.bc-clear:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.bc-clear:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+.bc-clear svg {
+	inline-size: 1em;
+	block-size: 1em;
+}
+
+/* The model list: the only scrolling part; its bottom edge fades while more rows are below. */
+.bc-list {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	min-block-size: 4rem;
+	margin: 0;
+	padding-inline: 0;
+	padding-block: 2px;
+	list-style: none;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-color: var(--semantic-color-border-primary) transparent;
+	scrollbar-width: thin;
+}
+
+.bc-list[data-more="true"] {
+	-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.25rem), transparent);
+	mask-image: linear-gradient(to bottom, #000 calc(100% - 2.25rem), transparent);
+}
+
+.bc-group {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 2px;
+}
+
+/* The rows of one group, under its sticky heading. */
+.bc-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Section headers: small, tracked capitals, in the secondary text colour (no opacity fade). */
+.bc-provider {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding-block: 6px 2px;
+	padding-inline: 6px;
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-label);
+	font-size: 0.72em;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+
+.bc-provider-star {
+	color: var(--semantic-color-text-information);
+	font-size: 1.05em;
+	line-height: 1;
+}
+
+/* One model's row: the row button, and the star beside it (shown on hover, always for a favorite). */
+.bc-row {
+	position: relative;
+	display: flex;
+	flex: none;
+}
+
+.bc-model {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	gap: 5px;
+	min-inline-size: 0;
+	padding-block: var(--semantic-dimension-space-control-padding-block-small);
+	padding-inline: 6px 24px;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	cursor: pointer;
+}
+
+/* Hover is a light wash; the selected row keeps the stronger fill and its check. */
+.bc-model:hover {
+	background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.bc-model[aria-current="true"] {
+	background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* The keyboard's row (↑ ↓): an accent ring, as a menu's highlighted item. */
+.bc-model[data-active="true"] {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(var(--semantic-dimension-border-width-default) * -1);
+}
+
+.bc-model:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(var(--semantic-dimension-border-width-default) * -1);
+}
+
+.bc-name {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The packing suffix (oQ4e, A3B, MTP …): dimmer than the name it belongs to. */
+.bc-suffix {
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.92em;
+}
+
+/* Mirrors .ss-current in spawner.css — keep in sync: accent outline, transparent background. */
+.bc-current {
+	flex: none;
+	padding: 0 5px;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-text-information);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--semantic-color-text-information);
+	font: var(--semantic-typography-ui-label);
+	font-size: 0.66em;
+	letter-spacing: 0.03em;
+	line-height: 1.55;
+	white-space: nowrap;
+}
+
+/* Desktop model-list rows stay single-line: the provider label is hidden here (it returns on phone line 2).
+   The .bc-meta wrapper is display: contents on desktop, so name / chips / check lay out as before. */
+.bc-meta {
+	display: contents;
+}
+
+.bc-provider-label {
+	display: none;
+}
+
+.bc-tags {
+	display: inline-flex;
+	flex: none;
+	gap: 4px;
+}
+
+/* Mirrors .ss-tag in spawner.css — keep in sync. */
+.bc-tag {
+	padding: 0 4px;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: 4px;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 0.8em;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.bc-check {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+	color: var(--semantic-color-icon-primary);
+}
+
+.bc-check svg {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.bc-star {
+	position: absolute;
+	inset-inline-end: 2px;
+	top: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 20px;
+	block-size: 20px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.9em;
+	line-height: 1;
+	transform: translateY(-50%);
+	opacity: 0;
+	cursor: pointer;
+	transition: opacity var(--semantic-transition-feedback);
+}
+
+.bc-row:hover .bc-star,
+.bc-row:focus-within .bc-star,
+.bc-row[data-favorite="true"] .bc-star {
+	opacity: 1;
+}
+
+.bc-row[data-favorite="true"] .bc-star {
+	color: var(--semantic-color-text-information);
+}
+
+.bc-star:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.bc-star:focus-visible {
+	outline: var(--semantic-dimension-border-width-default) solid var(--semantic-color-focus-ring);
+	outline-offset: 0;
+}
+
+/* The Thinking row pinned under the model list, with the picker's compact label column. */
+.bc-model-options {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 6px;
+	padding-block-start: var(--semantic-dimension-space-gap-small);
+	border-block-start: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+}
+
+/* The Thinking row is the shared Segmented control (.ss-option), and its track wraps by default for long
+   words like "Extra high" — unlike JUDGES and ROUNDS, which stay on one row (see .bc-no-wrap). */
+
+/* Phones (< 640 px): the panel is a bottom sheet — full width, rounded top corners, a grabber, a dimmed backdrop,
+   44 pt touch targets, and a footer whose copy sits on one line over a full-width label + switch row, with no keys line. */
+@media (width < 40rem) {
+	.bc-sheet-positioner {
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		position: fixed !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		inset-inline: 0 !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		top: auto !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		left: auto !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		right: auto !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		width: 100% !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		max-width: 100% !important;
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the Positioner's inline floating styles to pin the sheet to the viewport bottom. */
+		transform: none !important;
+	}
+
+	.bc-panel {
+		inline-size: 100%;
+		max-inline-size: 100%;
+		max-block-size: min(85dvh, var(--bc-vv-height, 85dvh));
+		padding: 16px;
+		padding-bottom: calc(16px + env(safe-area-inset-bottom));
+		border-radius: 16px 16px 0 0;
+		border-bottom: 0;
+	}
+
+	.bc-grabber {
+		flex: none;
+		inline-size: 36px;
+		block-size: 5px;
+		margin: -8px auto 8px;
+		border-radius: 999px;
+		background: var(--semantic-color-border-primary);
+		touch-action: none;
+	}
+
+	.bc-judge-button {
+		min-block-size: 44px;
+		padding-inline-end: 48px;
+	}
+
+	.bc-aspect-select {
+		block-size: 44px;
+	}
+
+	.bc-aspect-row {
+		padding-inline-start: 0;
+	}
+
+	.bc-model {
+		min-block-size: 44px;
+		flex-wrap: wrap;
+		row-gap: 2px;
+		padding-inline-end: 48px;
+	}
+
+	/* Phone model rows: two lines — name first, provider and chips second (muted), check at the leading edge. */
+	.bc-check {
+		order: -1;
+	}
+
+	.bc-meta {
+		display: flex;
+		flex-basis: 100%;
+		align-items: center;
+		gap: 5px;
+		padding-inline-start: calc(var(--semantic-dimension-size-icon) + 5px);
+		color: var(--semantic-color-text-secondary);
+		font-size: 0.85em;
+	}
+
+	.bc-provider-label {
+		display: block;
+		flex: 0 1 auto;
+		max-inline-size: none;
+		overflow: visible;
+		text-overflow: clip;
+		white-space: nowrap;
+		color: var(--semantic-color-text-secondary);
+		font: var(--semantic-typography-ui-secondary);
+		font-size: 0.8em;
+		text-align: start;
+	}
+
+	/* Same 36 px track as desktop: the shared padding and stretch fill, no taller phone override — only the
+	   text centering (mirrors the spawner's phone .ss-segb). */
+	.ss-segb {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.bc-foot {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 10px;
+	}
+
+	.bc-foot-copy {
+		flex: none;
+	}
+
+	.bc-switch-row {
+		display: flex;
+		justify-content: space-between;
+		inline-size: 100%;
+	}
+
+	.bc-switch {
+		inline-size: 52px;
+		block-size: 30px;
+	}
+
+	.bc-switch-knob {
+		inline-size: 24px;
+		block-size: 24px;
+		margin-inline-start: 3px;
+	}
+
+	.bc-switch[aria-checked="true"] .bc-switch-knob {
+		transform: translateX(22px);
+	}
+
+	.bc-keys {
+		display: none;
+	}
+}
+
+/* Motion is state only: under reduced motion the star, switch knob and button feedback transitions go. */
+@media (prefers-reduced-motion: reduce) {
+	.bc-star,
+	.bc-switch-knob {
+		transition: none;
+	}
+}
